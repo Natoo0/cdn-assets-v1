@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANNIVERSARY_PROTOCOL_v5.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="console">
+        <div id="output">[SYSTEM READY...]<br>[ENCRYPTION: ANNIVERSARY_PROTOCOL]<br><br>GREETINGS. ENTER ACCESS CODE:<br>(Hint: SECRETTTTT, MMDDYY)</div>
+        <input type="text" id="input" autofocus autocomplete="off">
+    </div>
+
+    <button id="dodge-btn">CLICK FOR SURPRISE! 🎁</button>
+
+    <div id="reveal-ui">
+        <div id="photo-bg">
+            <script>
+                const photoBg = document.currentScript.parentElement;
+                for (let i = 1; i <= 24; i++) {
+                    const img = document.createElement('img');
+                    img.className = 'bg-pic';
+                    img.src = `pic/pic${i}.jpg`; 
+                    photoBg.appendChild(img);
+                }
+            </script>
+        </div>
+        <div id="reveal-content">
+            <div id="reveal-text">I LOVE YOU BABY!<br>HAPPY 2ND ANNIVERSARY! ❤️</div>
+            <button id="open-letter-btn" onclick="openLetter()">Read My Letter ✉️</button>
+        </div>
+    </div>
+
+    <div id="letter-page">
+        <div class="letter-paper">
+            <h1 style="color: #d63384; font-family: 'Georgia', serif;">To my pinangga kaayo nako,</h1>
+            <div class="letter-text">
+                <p>Happy Anniversary, Baby!</p>
+                
+                <p>Thank you sa tanan. Wa ko katuo na 2 years na ta ron. Thank you for coming into my life, langga. I miss you kaayo permi hehe.</p>
+                
+                <p>Permi nako ma-see akong future with you. Excited na ko mag-uban ta puhon tas ikaw na akong ulian. Thank you sa pag-support nako and for being understandable kaayo. Thank you  babyy.</p>
+                
+                <p>I love you more hehe.</p>
+                
+                <p style="margin-top: 40px;">Nagmamahal,<br><strong>Nathaniel</strong></p>
+            </div>
+            <button onclick="closeLetter()" style="margin-top: 30px; background: #ff4d6d; color: white; border: none; padding: 12px 25px; border-radius: 50px; cursor: pointer; font-weight: bold;">Back to Gallery</button>
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById('input');
+        const output = document.getElementById('output');
+        const consoleBox = document.getElementById('console');
+        const dodgeBtn = document.getElementById('dodge-btn');
+        const revealUI = document.getElementById('reveal-ui');
+        const letterPage = document.getElementById('letter-page');
+
+        const PASSWORD = "040324"; 
+        let dodgeCount = 0;
+        const MAX_DODGES = 20;
+
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                if (input.value === PASSWORD) {
+                    consoleBox.style.display = "none";
+                    dodgeBtn.style.display = "block";
+                    moveButton();
+                } else {
+                    output.innerHTML += `<br>> <span style='color:red; font-weight:bold;'>IKAW HA KALIMOT KA 🙄</span>`;
+                    input.value = "";
+                }
+            }
+        });
+
+        const handleDodge = (e) => {
+            if (dodgeCount < MAX_DODGES) {
+                if (e.type === 'touchstart') e.preventDefault();
+                moveButton();
+                dodgeCount++;
+                
+                if (dodgeCount === 5) dodgeBtn.innerText = "click baby! ";
+                if (dodgeCount === 10) dodgeBtn.innerText = "Lapit na... joke! 😜";
+                if (dodgeCount === 15) dodgeBtn.innerText = "gamay nalang hehe";
+                if (dodgeCount === 20) dodgeBtn.innerText = "click na i love youuu";
+            }
+        };
+
+        dodgeBtn.addEventListener('mouseover', handleDodge);
+        dodgeBtn.addEventListener('touchstart', handleDodge);
+
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - dodgeBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - dodgeBtn.offsetHeight);
+            dodgeBtn.style.left = Math.max(10, x - 10) + 'px';
+            dodgeBtn.style.top = Math.max(10, y - 10) + 'px';
+        }
+
+        dodgeBtn.addEventListener('click', () => {
+            if (dodgeCount >= MAX_DODGES) {
+                dodgeBtn.style.display = "none";
+                revealUI.style.display = "flex";
+            }
+        });
+
+        function openLetter() { letterPage.style.display = "flex"; }
+        function closeLetter() { letterPage.style.display = "none"; }
+    </script>
+</body>
+</html>
